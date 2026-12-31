@@ -3,11 +3,12 @@
   "appName": "AULA DIGITAL UNOi",
   "webDir": "www",
   "server": {
-    "url": "http://auladigital.infinityfree.io",
+    "url": "https://genre-phantom-brooks-dropped.trycloudflare.com/open_code/cobach-ada/",
     "cleartext": true,
     "allowNavigation": [
       "auladigital.infinityfree.io",
-      "*.trycloudflare.com"
+      "*.trycloudflare.com",
+      "genre-phantom-brooks-dropped.trycloudflare.com"
     ]
   },
   "android": {
