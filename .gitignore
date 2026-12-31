@@ -1,0 +1,15 @@
+# Configuración local / secretos
+config/database.local.php
+app/error.log
+*.log
+
+# Temporales / sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# IDE
+.vscode/
+.idea/
