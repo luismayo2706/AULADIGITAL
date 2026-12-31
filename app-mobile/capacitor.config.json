@@ -1,0 +1,23 @@
+﻿{
+  "appId": "io.infinityfree.auladigital.unoi",
+  "appName": "AULA DIGITAL UNOi",
+  "webDir": "www",
+  "server": {
+    "url": "http://auladigital.infinityfree.io",
+    "cleartext": true,
+    "allowNavigation": [
+      "auladigital.infinityfree.io",
+      "*.trycloudflare.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0B6E3B",
+      "showSpinner": false
+    }
+  }
+}

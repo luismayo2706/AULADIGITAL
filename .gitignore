@@ -1,4 +1,4 @@
-# Configuración local / secretos
+﻿# Configuración local / secretos
 config/database.local.php
 app/error.log
 *.log
@@ -13,3 +13,16 @@ desktop.ini
 # IDE
 .vscode/
 .idea/
+
+# App móvil (builds/deps)
+app-mobile/node_modules/
+app-mobile/android/.gradle/
+app-mobile/android/build/
+app-mobile/android/app/build/
+app-mobile/android/local.properties
+app-mobile/ios/App/Pods/
+app-mobile/www/
+app-mobile/.gradle/
+
+# Binarios grandes descargados (mantener APK en descargas localmente si se desea)
+# descargas/*.apk

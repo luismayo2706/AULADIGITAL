@@ -255,9 +255,11 @@ $maxAvance = 100.0;
       </article>
     </div>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
-      <button class="btn btn--primario btn--lg" type="button" data-instalar-app><?= icono('descargar') ?> Instalar app</button>
-      <a class="btn btn--contorno btn--lg" href="https://github.com/luismayo2706/AULADIGITAL/archive/refs/heads/master.zip"><?= icono('documento') ?> Descargar paquete (ZIP)</a>
+      <button class="btn btn--primario btn--lg" type="button" data-instalar-app><?= icono('descargar') ?> Instalar app (web/PWA)</button>
+      <a class="btn btn--contorno btn--lg" href="<?= e(url('descargas/AULA-DIGITAL-UNOi.apk')) ?>"><?= icono('descargar') ?> Descargar Android (APK)</a>
+      <a class="btn btn--contorno btn--lg" href="https://github.com/luismayo2706/AULADIGITAL/archive/refs/heads/master.zip"><?= icono('documento') ?> Paquete web (ZIP)</a>
     </div>
+    <p class="ayuda" style="text-align:center;margin-top:14px">Android: descarga el APK e instálalo (permite “orígenes desconocidos”). iPhone/iPad: usa <strong>Agregar a inicio</strong> desde Safari.</p>
   </div>
 </section>
 
