@@ -631,6 +631,7 @@ select.control {
   .nav-principal > a { padding: 12px 10px; }
   .nav-principal__movil { display: block; }
   .sitio-top__acciones .btn--fantasma, .sitio-top__acciones .btn--primario { display: none; }
+  .sitio-top__acciones [data-instalar-app] { display: none !important; }
   .hero__grid { grid-template-columns: 1fr; gap: 30px; }
   .franja__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .franja__item { border-left: 0; border-top: 1px solid var(--gris-200); padding-left: 0; }
@@ -643,7 +644,7 @@ select.control {
   .docente-aviso { flex-direction: column; align-items: flex-start; }
   .cta { flex-direction: column; align-items: flex-start; padding: 32px 28px; }
   .portal-hero { flex-direction: column; align-items: flex-start; }
-  .portal-hero__resumen { width: 100%; }
+  .portal-hero__resumen { width: 100%; min-width: 0; }
   .portal-perfil { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid .campo--ancho { grid-column: auto; }
@@ -653,9 +654,23 @@ select.control {
   .franja__item:nth-child(2) { border-top: 1px solid var(--gris-200); }
   .vista__cuerpo { grid-template-columns: 1fr; justify-items: center; }
   .anillo { width: 140px; height: 140px; }
-  .vista-flotante { position: static; margin-top: 14px; }
-  .auth-form, .registro-lado { padding: 28px 22px; }
+  .vista-flotante { position: static; margin-top: 14px; max-width: 100%; width: 100%; }
+  .auth-form, .registro-lado { padding: 28px 20px; }
   .usuario-chip__txt { display: none; }
+  .seccion { padding: 52px 0; }
+  .seccion--cta { padding: 0 0 52px; }
+  .hero { padding: 40px 0 44px; }
+  .hero__titulo { font-size: clamp(30px, 8.5vw, 42px); }
+  .hero__texto { font-size: 15px; }
+  .cta { padding: 26px 22px; border-radius: 22px; }
+  .cta h2 { font-size: 24px; }
+  .portal-hero__texto h1 { font-size: 28px; }
+  .portal-hero { padding: 24px 20px; }
+  .portal-resumen-item { min-width: 0; flex: 1 1 120px; }
+  .auth-top__inner { height: auto; min-height: 64px; padding: 10px 0; flex-wrap: wrap; }
+  .vista { padding: 16px; }
+  .vista__top { flex-direction: column; align-items: flex-start; }
+  .portal-estado { width: 100%; justify-content: space-between; flex-wrap: wrap; }
 }
 /* ---------- Tema (claro/oscuro) ---------- */
 .tema-btn .tema-btn__oscuro { display: none; }
@@ -810,8 +825,10 @@ html[data-theme="dark"] .kpi__icono--oscuro { background: #1A2A22; color: #9AD8B
   html[data-theme="dark"] .nav-principal { background: #182028; border-color: #2B3640; }
 }
 .logo-oscuro { display: none !important; }
-html[data-theme="dark"] .logo-claro { display: none !important; }
-html[data-theme="dark"] .logo-oscuro { display: block !important; }
+.logo-claro { display: block !important; }
+/* En modo oscuro conservamos el logotipo a color (marca institucional). */
+html[data-theme="dark"] .logo-claro { display: block !important; }
+html[data-theme="dark"] .logo-oscuro { display: none !important; }
 html[data-theme="dark"] .topbar__fecha { color: #C6D2DC; }
 .portal-dos-col { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr); gap:20px; margin-bottom:24px; }
 @media (max-width: 980px) {
@@ -846,4 +863,54 @@ input, select, textarea, button { max-width: 100%; }
   .reporte-card__acciones { flex-direction: column; }
   .reporte-card__acciones .btn { width: 100%; }
   .filtros .campo, .filtros .campo--buscar { min-width: 100%; }
+}
+
+/* ---------- Ajustes móvil fino (iPhone / pantallas pequeñas) ---------- */
+html, body { overflow-x: hidden; }
+img, svg { max-width: 100%; }
+.tabla-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.tabla { min-width: 560px; }
+.tabla.tabla--compacta { min-width: 480px; }
+
+@media (max-width: 480px) {
+  .contenedor { padding: 0 16px; }
+  .marca__logo--institucional { height: 46px; max-width: min(220px, 44vw); }
+  .marca__sub { font-size: 8px; letter-spacing: .12em; }
+  .marca__nombre { font-size: 18px; }
+  .sitio-top__inner { gap: 10px; min-height: 68px; height: auto; padding: 8px 0; }
+  .sitio-top__acciones { gap: 6px; }
+  .btn-icono, .menu-btn { width: 40px; height: 40px; }
+  .hero__cta .btn, .cta__acciones .btn, .auth-form .btn--bloque { width: 100%; }
+  .hero__cta .btn { justify-content: center; }
+  .cta__acciones { width: 100%; flex-direction: column; }
+  .cta__acciones .btn { width: 100%; }
+  .franja__item strong { font-size: 28px; }
+  .materia-card, .paso, .prof__item { padding: 22px 18px; }
+  .prof__tarjeta { padding: 28px 22px; }
+  .form-grid { gap: 12px; }
+  .auth-form__cab h1 { font-size: 24px; }
+  .portal-hero__texto h1 { font-size: 24px; }
+  .portal-hero__resumen { flex-direction: column; }
+  .portal-resumen-item { width: 100%; min-width: 0; }
+  .portal-materia__top { flex-direction: column; align-items: flex-start; }
+  .portal-materia__valor { text-align: left; }
+  .filtros-barra { flex-direction: column; align-items: stretch; }
+  .filtros-barra .control, .filtros-barra select, .filtros-barra .btn { width: 100%; max-width: 100%; }
+  .panel__head { flex-direction: column; align-items: flex-start; }
+  .exportar { width: 100%; }
+  .exportar .btn { flex: 1; }
+}
+
+@media (max-width: 390px) {
+  .contenedor { padding: 0 14px; }
+  .marca__texto { gap: 1px; }
+  .marca__sub { display: none; }
+  .marca__nombre { font-size: 17px; }
+  .marca__logo--institucional { height: 42px; max-width: 42vw; }
+  .hero__titulo { font-size: 30px; }
+  .seccion__titulo { font-size: 24px; }
+  .btn { white-space: normal; text-align: center; }
+  .btn--lg { padding: 13px 18px; font-size: 14px; }
+  .vista__etiqueta { font-size: 10px; }
+  .portal-dato strong { font-size: 13px; }
 }

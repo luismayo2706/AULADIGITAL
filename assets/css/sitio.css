@@ -837,6 +837,28 @@ body.tema-portal { background: var(--fondo); }
 
 /* Responsive portal hero */
 @media (max-width: 680px) {
-  .portal-top__inner { height: auto; padding: 12px 0; flex-wrap: wrap; }
+  .portal-top__inner { height: auto; padding: 12px 0; flex-wrap: wrap; gap: 10px; }
+  .portal-top .marca { min-width: 0; }
+  .portal-top__der { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
   .portal-hero { padding: 26px 22px; }
+  .portal-hero__texto p { font-size: 14px; }
 }
+
+@media (max-width: 860px) {
+  .vista__cuerpo { grid-template-columns: 1fr; justify-items: center; gap: 18px; }
+  .anillo { width: 150px; height: 150px; }
+  .vista-flotante { position: static; margin-top: 14px; max-width: 100%; width: 100%; }
+  .cta__acciones { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .sitio-top__inner { min-height: 68px; height: auto; padding: 8px 0; }
+  .auth-main { padding: 22px 14px 36px; }
+  .auth-card { border-radius: 20px; }
+  .auth-form, .registro-lado { padding: 24px 18px; }
+  .auth-form__cab h1 { font-size: 24px; }
+  .nav-principal { left: 12px; right: 12px; }
+  .paso { padding: 22px 18px; }
+  .materia-card { padding: 22px 18px; }
+}
+

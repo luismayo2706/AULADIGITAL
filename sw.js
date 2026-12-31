@@ -1,5 +1,5 @@
-/* AULA DIGITAL UNOi - Service Worker básico (PWA) */
-const CACHE_NAME = 'aula-digital-unoi-v1';
+﻿/* AULA DIGITAL UNOi - Service Worker bÃ¡sico (PWA) */
+const CACHE_NAME = 'aula-digital-unoi-v2';
 const APP_BASE = new URL('./', self.location).pathname;
 const PRECACHE = [
   './',
@@ -35,10 +35,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // No cachear exportaciones ni endpoints dinámicos sensibles
+  // No cachear exportaciones ni endpoints dinÃ¡micos sensibles
   if (url.pathname.includes('/admin/exportar.php') || url.pathname.includes('/logout.php')) return;
 
-  // HTML/navegación: network-first
+  // HTML/navegaciÃ³n: network-first
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(req).then((res) => {
