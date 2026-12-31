@@ -15,7 +15,8 @@ return [
     'ciclo_escolar'   => '2026-2027',
     'timezone'        => 'America/Mexico_City',
     'session_name'    => 'COBACHADASESID',
-    'base_url'        => '/open_code/cobach-ada',
+    // Se autodetecta en bootstrap.php según la carpeta donde esté instalada.
+    'base_url'        => '',
     'version'         => '20261231a',
     'debug'           => false,
     'demo_visible'    => true,

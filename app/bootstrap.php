@@ -10,6 +10,16 @@ if (!defined('RAIZ')) {
 $config = require RAIZ . '/app/config.php';
 $dbLocal = require RAIZ . '/config/database.local.php';
 $config['db'] = $dbLocal;
+
+// Autodetecta base_url (funciona en local /open_code/cobach-ada y en hosting en raíz).
+if (empty($config['base_url'])) {
+    $script = str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '')));
+    $base = preg_replace('#/admin$#', '', $script);
+    if ($base === '/' || $base === '.' || $base === '\\') {
+        $base = '';
+    }
+    $config['base_url'] = $base;
+}
 $GLOBALS['config'] = $config;
 
 date_default_timezone_set($config['timezone']);
