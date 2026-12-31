@@ -230,6 +230,37 @@ $maxAvance = 100.0;
   </div>
 </section>
 
+<section class="seccion seccion--blanca" id="app">
+  <div class="contenedor">
+    <div class="seccion__cab seccion__cab--centro">
+      <span class="eyebrow"><?= icono('descargar') ?> App para celular y tableta</span>
+      <h2 class="seccion__titulo">Llévala contigo en cualquier dispositivo</h2>
+      <p class="seccion__texto">AULA DIGITAL UNOi es totalmente responsiva y se puede instalar como app en Android, iPhone, tablet o computadora.</p>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <div class="paso__num">1</div>
+        <h3>Abre la plataforma</h3>
+        <p>Entra desde Chrome, Edge, Safari o el navegador de tu celular o tableta.</p>
+      </article>
+      <article class="paso">
+        <div class="paso__num">2</div>
+        <h3>Instala la app</h3>
+        <p>En Android: menú ⋮ → <strong>Instalar app</strong>. En iPhone/iPad: <strong>Compartir</strong> → <strong>Agregar a inicio</strong>.</p>
+      </article>
+      <article class="paso">
+        <div class="paso__num">3</div>
+        <h3>Úsala cuando quieras</h3>
+        <p>La app se abrirá en pantalla completa, adaptada a tu dispositivo, con acceso rápido a tu cuenta.</p>
+      </article>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+      <button class="btn btn--primario btn--lg" type="button" data-instalar-app><?= icono('descargar') ?> Instalar app</button>
+      <a class="btn btn--contorno btn--lg" href="https://github.com/luismayo2706/AULADIGITAL/archive/refs/heads/master.zip"><?= icono('documento') ?> Descargar paquete (ZIP)</a>
+    </div>
+  </div>
+</section>
+
 <section class="seccion--cta">
   <div class="contenedor">
     <div class="cta">

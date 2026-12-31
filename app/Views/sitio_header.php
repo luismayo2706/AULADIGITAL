@@ -47,11 +47,13 @@ $usuarioSesion = Auth::usuario();
         <a href="#materias">Materias</a>
         <a href="#profesora">Profesora</a>
         <a href="#como-funciona">Cómo funciona</a>
+        <a href="#app">App</a>
         <a class="nav-principal__movil" href="<?= e(url('login.php')) ?>">Iniciar sesión</a>
         <a class="nav-principal__movil" href="<?= e(url('registro.php')) ?>">Crear cuenta</a>
       </nav>
 
       <div class="sitio-top__acciones">
+        <button class="btn btn--contorno btn--sm" type="button" data-instalar-app style="display:none"><?= icono('descargar') ?> Instalar app</button>
         <button class="btn-icono tema-btn" type="button" data-tema-btn aria-label="Cambiar a modo oscuro" title="Cambiar modo claro/oscuro">
           <span class="tema-btn__claro"><?= icono('luna') ?></span>
           <span class="tema-btn__oscuro"><?= icono('sol') ?></span>

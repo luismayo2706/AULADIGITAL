@@ -260,3 +260,32 @@
     navigator.serviceWorker.register(swUrl, { scope: base }).catch(function(){});
   });
 })();
+/* PWA install prompt */
+(function(){
+  var deferred = null;
+  var btns = function(){ return Array.prototype.slice.call(document.querySelectorAll('[data-instalar-app]')); };
+  function mostrar(show){
+    btns().forEach(function(b){ b.style.display = show ? '' : 'none'; });
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    mostrar(true);
+  });
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-instalar-app]') : null;
+    if(!btn) return;
+    e.preventDefault();
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.finally(function(){ deferred = null; mostrar(false); });
+    } else {
+      var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      var msg = isIos
+        ? 'En iPhone/iPad: pulsa Compartir y luego "Agregar a pantalla de inicio".'
+        : 'Para instalar: abre el menú del navegador y elige "Instalar app" o "Agregar a pantalla principal".';
+      alert(msg);
+    }
+  });
+  window.addEventListener('appinstalled', function(){ deferred = null; mostrar(false); });
+})();
